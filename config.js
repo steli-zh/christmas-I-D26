@@ -5,11 +5,11 @@ window.GIFT_CONFIG = {
   /* Paste the values from Firebase: Project settings > Your apps > Web app.
      These values are meant to be public. databaseURL must be there too. */
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyAsTWKRdxGJD6nMDIxAbspoX2YNwiLLxvc",
+    authDomain: "arcade-26-b677e.firebaseapp.com",
+    databaseURL: "https://arcade-26-b677e-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "arcade-26-b677e",
+    appId: "1:71324213907:web:03351fefc27d23e5e3e366"
   },
 
   players: { p1: "Ivana", p2: "Daniel" },
