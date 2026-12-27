@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "game": {
+      ".read": "auth != null",
+      "players": {
+        "$p": {
+          ".write": "auth != null && newData.exists() && newData.child('uid').val() === auth.uid && (!data.exists() || data.child('uid').val() === auth.uid) && (($p === 'p1' && root.child('game/players/p2/uid').val() !== auth.uid) || ($p === 'p2' && root.child('game/players/p1/uid').val() !== auth.uid))",
+          ".validate": "newData.hasChildren(['uid', 'step'])",
+          "uid": { ".validate": "newData.isString()" },
+          "step": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+          "ready": { ".validate": "newData.isBoolean() && (newData.val() === false || newData.parent().child('step').val() === 5)" },
+          "online": { ".validate": "newData.isBoolean()" },
+          "$other": { ".validate": false }
+        }
+      },
+      "unlockAt": {
+        ".write": "auth != null && !data.exists() && root.child('game/players/p1/ready').val() === true && root.child('game/players/p2/ready').val() === true && (root.child('game/players/p1/uid').val() === auth.uid || root.child('game/players/p2/uid').val() === auth.uid)",
+        ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+      }
+    },
+    "ticket": {
+      ".read": "auth != null && root.child('game/players/p1/ready').val() === true && root.child('game/players/p2/ready').val() === true && (root.child('game/players/p1/uid').val() === auth.uid || root.child('game/players/p2/uid').val() === auth.uid)"
+    }
+  }
+}
