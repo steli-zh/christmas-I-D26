@@ -3,6 +3,8 @@
      game/unlockAt      = moment (server time) when the code screen opens
      ticket             = the encrypted ticket link */
 const cfg = window.GIFT_CONFIG;
+// Several changes in the same instant become one screen update, never a nested one.
+const queued = (fn) => { let on = false; return () => { if (!on) { on = true; queueMicrotask(() => { on = false; fn(); }); } }; };
 const PARTNER = { p1: "p2", p2: "p1" };
 
 export const configured = () => Boolean(cfg.firebase.apiKey && cfg.firebase.databaseURL);
@@ -20,7 +22,7 @@ export async function firebaseBackend(onChange) {
     D.connectDatabaseEmulator(db, "localhost", emu.db);
   }
   const state = { loaded: false, connected: false, uid: null, players: {}, unlockAt: null, error: null };
-  const emit = () => onChange(state);
+  const emit = queued(() => onChange(state));
   let offset = 0, presenceFor = null;
   const mine = () => Object.keys(PARTNER).find((p) => state.players[p]?.uid === state.uid);
   const pref = (p) => D.ref(db, `game/players/${p}`);
@@ -99,7 +101,7 @@ export async function previewBackend(onChange) {
   const step = Math.max(0, Math.min(5, Number(new URLSearchParams(location.search).get("step")) || 0));
   const jump = new URLSearchParams(location.search).has("step");
   const state = { loaded: true, connected: true, uid: "me", players: {}, unlockAt: null, error: null };
-  const emit = () => onChange(state);
+  const emit = queued(() => onChange(state));
   if (jump) state.players = { p1: { uid: "me", step, ready: step === 5 }, p2: { uid: "bot", step: 1, online: true } };
   setInterval(() => {
     const me = Object.values(state.players).find((p) => p.uid === "me");

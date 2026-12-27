@@ -91,6 +91,7 @@ const SCREENS = {
   loading() { screen("center", art(cat("smokey", "idle"), "bob"), el("p", { class: "lead", id: "load" }, T.loading)); },
 
   pick() {
+    lastSaved = "";
     screen("center pick",
       art(cat("ginger", "idle", true), "bob"),
       el("h1", {}, T.title), el("p", { class: "lead" }, T.tagline),

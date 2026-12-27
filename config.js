@@ -19,18 +19,18 @@ window.GIFT_CONFIG = {
     countdownSeconds: 5,      // shared countdown before the code screen
     maze: {
       seconds: 60,
-      cookiesToWin: 65,       // the maze holds a bit more than this
-      lives: 3,
-      playerSpeed: 5.6,       // squares per second
-      chaserSpeed: 3.9,
+      cookiesToWin: 70,      // the maze holds 125
+      lives: 5,
+      playerSpeed: 5.2,       // squares per second
+      chaserSpeed: 3.2,
       chasers: 2,             // 1 to 3
       dizzySeconds: 6         // how long a star confuses the chasers
     },
     snake: {
       seconds: 60,
       presentsToWin: 12,
-      startSpeed: 5,          // squares per second
-      speedUpPerPresent: 0.15,
+      startSpeed: 4,         // squares per second
+      speedUpPerPresent: 0.1,
       wallsWrap: true         // false = hitting a wall counts as a loss
     }
   },

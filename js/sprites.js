@@ -63,9 +63,10 @@ function canvas(w, h) { const c = document.createElement("canvas"); c.width = w;
 export function cat(coat, face = "idle", hat = false) {
   const c = canvas(22, 30), ctx = c.getContext("2d"), colours = COATS[coat], top = 6;
   // tail
-  ctx.fillStyle = colours.K; ctx.fillRect(18, top + 13, 4, 9);
-  ctx.fillStyle = colours.F; ctx.fillRect(19, top + 14, 2, 7); ctx.fillStyle = colours.D; ctx.fillRect(19, top + 16, 2, 1);
+  ctx.fillStyle = colours.K; ctx.fillRect(17, top + 13, 4, 9);
+  ctx.fillStyle = colours.F; ctx.fillRect(18, top + 14, 2, 7); ctx.fillStyle = colours.D; ctx.fillRect(18, top + 16, 2, 1);
   paint(ctx, CAT, colours, 0, top);
+  ctx.fillStyle = colours.F; ctx.fillRect(16, top + 19, 3, 2); // where the tail joins
   for (const [r, x, letters] of FACES[face]) paint(ctx, [letters], colours, x, top + r);
   if (hat) paint(ctx, HAT, { R: "#ff3d5e", W: "#fff" }, 5, 3);
   c.setAttribute("aria-hidden", "true");
